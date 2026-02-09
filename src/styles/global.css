@@ -1,0 +1,38 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #22c55e;
+  --danger: #ef4444;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, Arial, sans-serif; background: var(--bg); color: var(--text); }
+.container { width: min(1100px, 92%); margin: 0 auto; }
+.navbar { background: #020617; border-bottom: 1px solid #1f2937; position: sticky; top: 0; z-index: 10; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.navbar nav a { color: var(--text); margin-left: 14px; text-decoration: none; }
+.navbar nav a.active { color: var(--accent); }
+.app-shell h2 { margin-top: 24px; }
+.movie-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(210px,1fr)); gap: 16px; margin: 18px 0 32px; }
+.movie-card { background: var(--panel); border: 1px solid #1f2937; border-radius: 12px; overflow: hidden; }
+.movie-card img { width: 100%; height: 300px; object-fit: cover; }
+.movie-body { padding: 10px; }
+.movie-body h3 { margin: 0 0 8px; font-size: 1rem; }
+.movie-body p { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
+.actions { display: flex; justify-content: space-between; align-items: center; }
+.actions a, .actions button, .search-form button { background: #334155; color: #fff; border: 0; padding: 8px 10px; border-radius: 8px; cursor: pointer; text-decoration: none; }
+.actions button.danger { background: var(--danger); }
+.search-form { display: flex; gap: 8px; margin: 12px 0 18px; }
+.search-form input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0b1220; color: #fff; }
+.center-state { text-align: center; margin: 24px 0; }
+.spinner { width: 28px; height: 28px; border: 4px solid #334155; border-top-color: var(--accent); border-radius: 50%; margin: 0 auto 10px; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error { background: #7f1d1d; padding: 10px; border-radius: 8px; }
+.detail { display: grid; grid-template-columns: 280px 1fr; gap: 20px; margin: 22px 0; }
+.detail img { width: 100%; border-radius: 12px; }
+.footer { text-align: center; color: var(--muted); padding: 24px 0 34px; }
+@media (max-width: 768px) {
+  .nav-inner { flex-direction: column; align-items: flex-start; padding: 10px 0; }
+  .detail { grid-template-columns: 1fr; }
+}
